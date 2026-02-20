@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BizGrow Digital – Grow Beyond Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --blue:       #2563eb;
+  --blue-dark:  #1d4ed8;
+  --blue-light: #eff6ff;
+  --blue-mid:   #dbeafe;
+  --accent:     #3b82f6;
+  --text:       #111827;
+  --text-2:     #374151;
+  --text-muted: #6b7280;
+  --border:     #e5e7eb;
+  --bg:         #ffffff;
+  --bg-soft:    #f9fafb;
+  --bg-section: #f3f6ff;
+  --green:      #16a34a;
+  --green-bg:   #dcfce7;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.08);
+  --shadow-lg:  0 10px 40px rgba(37,99,235,0.12);
+  --radius:     14px;
+  --radius-lg:  22px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SCROLL PROGRESS ── */
+#progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: var(--blue); z-index: 9999; transition: width .1s;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 66px;
+}
+.logo {
+  font-size: 1.3rem; font-weight: 800; color: var(--blue);
+  letter-spacing: -0.02em; text-decoration: none;
+}
+.logo span { color: var(--text); }
+.nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--text-muted); text-decoration: none;
+  font-size: .88rem; font-weight: 500; transition: color .2s;
+}
+.nav-links a:hover { color: var(--blue); }
+.nav-cta {
+  background: var(--blue) !important; color: #fff !important;
+  padding: 9px 22px; border-radius: 50px; font-weight: 600 !important;
+  font-size: .85rem !important; transition: background .2s, box-shadow .2s !important;
+}
+.nav-cta:hover { background: var(--blue-dark) !important; box-shadow: 0 4px 14px rgba(37,99,235,.35) !important; }
+
+/* hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: none; padding: 4px; }
+.hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; display: block; transition: all .3s; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+.mobile-menu {
+  display: none; position: fixed; top: 66px; left: 0; width: 100%;
+  background: #fff; border-bottom: 1px solid var(--border);
+  flex-direction: column; padding: 1.5rem 5%; gap: .2rem; z-index: 999;
+  box-shadow: var(--shadow-md);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--text-2); text-decoration: none; font-weight: 600;
+  font-size: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--border);
+  display: block;
+}
+.mobile-menu a:last-child { border-bottom: none; color: var(--blue); }
+
+/* ── SECTIONS COMMON ── */
+section { padding: 88px 5%; }
+.container { max-width: 1140px; margin: 0 auto; }
+.label {
+  display: inline-block; background: var(--blue-light); color: var(--blue);
+  font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 50px; margin-bottom: 1rem;
+}
+.title {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem); font-weight: 800;
+  line-height: 1.18; letter-spacing: -0.025em; color: var(--text);
+}
+.subtitle {
+  color: var(--text-muted); font-size: clamp(.9rem, 1.5vw, 1rem);
+  line-height: 1.8; font-weight: 400; margin-top: .75rem;
+}
+.center { text-align: center; }
+.center .subtitle { max-width: 540px; margin-left: auto; margin-right: auto; }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; border-radius: 50px; transition: all .25s; font-size: .92rem; cursor: pointer; border: none; }
+.btn-blue { background: var(--blue); color: #fff; padding: 13px 28px; box-shadow: 0 4px 14px rgba(37,99,235,.3); }
+.btn-blue:hover { background: var(--blue-dark); box-shadow: 0 6px 20px rgba(37,99,235,.4); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--blue); padding: 12px 26px; border: 1.5px solid var(--blue); }
+.btn-outline:hover { background: var(--blue-light); }
+.btn-wa { background: #25d366; color: #fff; padding: 13px 28px; box-shadow: 0 4px 14px rgba(37,211,102,.3); }
+.btn-wa:hover { background: #1ebe5c; box-shadow: 0 6px 20px rgba(37,211,102,.4); transform: translateY(-1px); }
+.btn-wa svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+
+/* ── HERO ── */
+.hero {
+  padding-top: 140px; padding-bottom: 80px; background: linear-gradient(160deg, #f0f6ff 0%, #fff 60%);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -120px; right: -180px;
+  width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle, #dbeafe 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue-mid); color: var(--blue);
+  font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 50px; margin-bottom: 1.4rem;
+}
+.hero-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); animation: blink 1.6s infinite; flex-shrink: 0; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.25;} }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+.hero h1 em { font-style: normal; color: var(--blue); }
+.hero-sub { color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; margin-top: 1.1rem; max-width: 480px; }
+.hero-btns { display: flex; gap: .9rem; margin-top: 2rem; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 2.2rem; margin-top: 2.8rem; flex-wrap: wrap; }
+.stat { border-left: 3px solid var(--blue-mid); padding-left: 1rem; }
+.stat-n { font-size: 1.5rem; font-weight: 800; color: var(--blue); line-height: 1; }
+.stat-l { font-size: .75rem; color: var(--text-muted); margin-top: 3px; }
+.hero-visual {
+  background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  padding: 2rem; border: 1px solid var(--border);
+}
+.hero-card-title { font-weight: 700; font-size: 1rem; margin-bottom: 1.2rem; color: var(--text); }
+.service-pills { display: flex; flex-wrap: wrap; gap: .6rem; }
+.sp { background: var(--blue-light); color: var(--blue); font-size: .78rem; font-weight: 600; padding: 7px 14px; border-radius: 50px; display: flex; align-items: center; gap: 6px; }
+.sp::before { content: '✓'; font-size: .7rem; }
+.audit-pill {
+  margin-top: 1.4rem; background: var(--green-bg); color: var(--green);
+  font-size: .82rem; font-weight: 700; padding: 10px 16px; border-radius: 12px;
+  display: flex; align-items: center; gap: 8px; width: 100%;
+}
+.audit-pill::before { content: '🎁'; }
+.hero-rating { margin-top: 1.2rem; display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--text-muted); }
+.stars { color: #f59e0b; letter-spacing: 1px; }
+
+/* ── QUERY FORM (moved to top) ── */
+.query-section {
+  background: var(--blue); padding: 70px 5%;
+}
+.query-inner {
+  max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.query-left h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; color: #fff; line-height: 1.2; }
+.query-left p { color: rgba(255,255,255,.75); font-size: .95rem; line-height: 1.75; margin-top: .8rem; }
+.query-left .quick-wa { margin-top: 1.6rem; }
+.form-card { background: #fff; border-radius: var(--radius-lg); padding: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,.15); }
+.form-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 1.2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.f-group { display: flex; flex-direction: column; gap: .4rem; }
+.f-group input, .f-group textarea, .f-group select {
+  border: 1.5px solid var(--border); border-radius: 10px; padding: 11px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: .88rem;
+  color: var(--text); background: var(--bg-soft); outline: none; transition: border-color .2s;
+  width: 100%;
+}
+.f-group input:focus, .f-group textarea:focus { border-color: var(--blue); background: #fff; }
+.f-group textarea { resize: vertical; min-height: 90px; }
+.f-full { grid-column: 1 / -1; }
+.form-submit {
+  width: 100%; background: var(--blue); color: #fff; border: none;
+  border-radius: 50px; padding: 13px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: .95rem; font-weight: 700; cursor: pointer; transition: all .25s;
+  margin-top: .4rem;
+}
+.form-submit:hover { background: var(--blue-dark); box-shadow: 0 6px 20px rgba(37,99,235,.4); }
+.form-note { text-align: center; color: var(--text-muted); font-size: .74rem; margin-top: .7rem; }
+
+/* ── MARQUEE ── */
+.marquee-wrap { overflow: hidden; padding: 22px 0; background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.marquee-track { display: flex; gap: 2.5rem; white-space: nowrap; animation: scroll 22s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+.m-chip { display: inline-flex; align-items: center; gap: 7px; font-size: .8rem; font-weight: 600; color: var(--text-muted); }
+.m-chip .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+@keyframes scroll { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+/* ── SERVICES ── */
+.services-section { background: var(--bg); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.3rem; margin-top: 3rem; }
+.svc {
+  background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 1.8rem; transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.svc:hover { border-color: var(--blue); box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.svc-icon { font-size: 2rem; margin-bottom: 1.1rem; display: block; }
+.svc h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; color: var(--text); }
+.svc p { font-size: .87rem; color: var(--text-muted); line-height: 1.75; }
+.svc-tag { margin-top: 1.1rem; display: inline-block; background: var(--blue-light); color: var(--blue); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: 50px; }
+
+/* ── FREE AUDIT BANNER ── */
+.audit-banner {
+  background: linear-gradient(135deg, var(--blue) 0%, #1e40af 100%);
+  border-radius: var(--radius-lg); padding: 3rem 3.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  max-width: 1140px; margin: 0 auto;
+}
+.audit-banner h2 { font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 800; color: #fff; }
+.audit-banner p { color: rgba(255,255,255,.78); font-size: .93rem; margin-top: .4rem; max-width: 480px; }
+.audit-tag { background: #fff; color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 5px 14px; border-radius: 50px; display: inline-block; margin-bottom: .8rem; }
+
+/* ── WHY US ── */
+.why-section { background: var(--bg-soft); }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+.why-list { display: flex; flex-direction: column; gap: 1rem; }
+.why-item {
+  background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 1.3rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start;
+  transition: border-color .25s, box-shadow .2s;
+}
+.why-item:hover { border-color: var(--blue); box-shadow: var(--shadow-md); }
+.why-num { font-size: 1.3rem; font-weight: 800; color: var(--blue); min-width: 32px; line-height: 1; }
+.why-item h4 { font-size: .95rem; font-weight: 700; margin-bottom: .25rem; }
+.why-item p { font-size: .85rem; color: var(--text-muted); line-height: 1.65; }
+.metrics-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; }
+.metrics-card h4 { font-weight: 700; font-size: .95rem; margin-bottom: 1.3rem; }
+.metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.metric { background: var(--blue-light); border-radius: 12px; padding: 1.3rem; text-align: center; }
+.metric-n { font-size: 1.7rem; font-weight: 800; color: var(--blue); }
+.metric-l { font-size: .72rem; color: var(--text-muted); margin-top: 3px; }
+.free-audit-note { margin-top: 1.2rem; background: var(--green-bg); color: var(--green); border-radius: 10px; padding: 12px 14px; font-size: .84rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+
+/* ── ABOUT ── */
+.about-section { background: #fff; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.about-card { background: var(--bg-soft); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem; }
+.about-avatar { width: 68px; height: 68px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 800; color: #fff; margin-bottom: 1.3rem; }
+.about-card h3 { font-size: 1.3rem; font-weight: 800; }
+.about-role { color: var(--blue); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: .2rem 0 1.1rem; }
+.about-card p { font-size: .9rem; color: var(--text-muted); line-height: 1.85; }
+.skill-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; }
+.chip { background: var(--blue-light); color: var(--blue); font-size: .72rem; font-weight: 700; padding: 5px 12px; border-radius: 50px; }
+.about-right { }
+.about-right .subtitle { max-width: 100%; }
+.highlights { display: flex; flex-direction: column; gap: .9rem; margin-top: 1.8rem; }
+.hl { display: flex; align-items: flex-start; gap: 10px; font-size: .9rem; color: var(--text-2); line-height: 1.6; }
+.hl::before { content: '✓'; width: 20px; height: 20px; border-radius: 50%; background: var(--blue-light); color: var(--blue); font-size: .7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: .1rem; }
+
+/* ── PROCESS ── */
+.process-section { background: var(--bg-section); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.3rem; margin-top: 3rem; }
+.step { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.8rem; text-align: center; transition: border-color .25s, box-shadow .25s, transform .25s; }
+.step:hover { border-color: var(--blue); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.step-num { width: 52px; height: 52px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.1rem; }
+.step h4 { font-size: .97rem; font-weight: 700; margin-bottom: .45rem; }
+.step p { font-size: .85rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ── PRICING ── */
+.pricing-section { background: #fff; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.3rem; margin-top: 3rem; }
+.price-card {
+  background: var(--bg-soft); border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg); padding: 2rem;
+  transition: border-color .25s, box-shadow .25s, transform .25s; position: relative; overflow: hidden;
+}
+.price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.price-card.pop { border-color: var(--blue); background: #fff; box-shadow: var(--shadow-lg); }
+.pop-badge {
+  position: absolute; top: 18px; right: -28px;
+  background: var(--blue); color: #fff; font-size: .6rem; font-weight: 800;
+  letter-spacing: .1em; text-transform: uppercase; padding: 4px 40px;
+  transform: rotate(45deg);
+}
+.plan-name { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: .6rem; }
+.price-card h3 { font-size: 1.2rem; font-weight: 800; }
+.price-from { font-size: .82rem; color: var(--text-muted); margin: .5rem 0 .1rem; }
+.price-amount { font-size: 1.9rem; font-weight: 800; color: var(--text); }
+.price-amount span { font-size: .9rem; color: var(--text-muted); font-weight: 400; }
+.price-list { list-style: none; margin: 1.4rem 0; display: flex; flex-direction: column; gap: .6rem; }
+.price-list li { font-size: .86rem; color: var(--text-2); display: flex; align-items: flex-start; gap: 9px; line-height: 1.5; }
+.price-list li::before { content: '✓'; color: var(--blue); font-weight: 700; font-size: .8rem; flex-shrink: 0; margin-top: .1rem; }
+.price-btn-outline { display: block; text-align: center; border: 1.5px solid var(--border); color: var(--text); border-radius: 50px; padding: 11px; font-weight: 600; font-size: .88rem; text-decoration: none; transition: all .2s; margin-top: 1.3rem; }
+.price-btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+.price-btn-filled { display: block; text-align: center; background: var(--blue); color: #fff; border-radius: 50px; padding: 12px; font-weight: 600; font-size: .88rem; text-decoration: none; transition: all .2s; margin-top: 1.3rem; box-shadow: 0 4px 14px rgba(37,99,235,.3); }
+.price-btn-filled:hover { background: var(--blue-dark); }
+.pricing-note { text-align: center; color: var(--text-muted); font-size: .85rem; margin-top: 1.8rem; }
+.pricing-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
+
+/* ── CONTACT ── */
+.contact-section { background: var(--bg-soft); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+.c-cards { display: flex; flex-direction: column; gap: 1rem; }
+.c-card {
+  background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 1.2rem 1.4rem; display: flex; align-items: flex-start; gap: 1rem;
+  transition: border-color .2s;
+}
+.c-card:hover { border-color: var(--blue); }
+.c-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.c-card h4 { font-weight: 700; font-size: .88rem; margin-bottom: .15rem; }
+.c-card a, .c-card p { font-size: .85rem; color: var(--text-muted); text-decoration: none; }
+.c-card a:hover { color: var(--blue); }
+.wa-card-green {
+  background: linear-gradient(135deg, #064e3b, #065f46);
+  border-radius: var(--radius); padding: 1.8rem; text-align: center; margin-top: .5rem;
+}
+.wa-card-green h3 { color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: .4rem; }
+.wa-card-green p { color: rgba(255,255,255,.7); font-size: .85rem; margin-bottom: 1.2rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--text); color: #d1d5db;
+  padding: 2.5rem 5%; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.f-logo { font-size: 1.2rem; font-weight: 800; color: #fff; display: block; margin-bottom: .3rem; }
+.f-sub { font-size: .8rem; line-height: 1.7; }
+.f-right { font-size: .8rem; text-align: right; line-height: 1.8; }
+.f-right a { color: #60a5fa; text-decoration: none; }
+
+/* ── FLOATING WA ── */
+.float-wa {
+  position: fixed; bottom: 24px; right: 24px; z-index: 2000;
+  width: 54px; height: 54px; border-radius: 50%; background: #25d366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(37,211,102,.45); text-decoration: none;
+  transition: transform .25s, box-shadow .25s; animation: popIn .4s ease 1.5s both;
+}
+.float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 24px rgba(37,211,102,.6); }
+.float-wa svg { width: 27px; height: 27px; fill: #fff; }
+@keyframes popIn { from{opacity:0;transform:scale(0);} to{opacity:1;transform:scale(1);} }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .why-grid, .about-grid, .contact-grid, .query-inner { grid-template-columns: 1fr; }
+  .metrics-card { order: -1; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 64px 5%; }
+  .audit-banner { flex-direction: column; text-align: center; padding: 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+  .f-right { text-align: center; }
+  .hero { padding-top: 110px; padding-bottom: 60px; }
+}
+@media (max-width: 480px) {
+  section { padding: 54px 4%; }
+  .hero-stats { gap: 1.4rem; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .hero-btns .btn { justify-content: center; width: 100%; }
+  .audit-banner { padding: 1.8rem 1.4rem; }
+  nav { padding: 0 4%; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- Floating WhatsApp -->
+<a class="float-wa" href="https://wa.me/919274328190?text=Hi%20BizGrow%20Digital!%20I%20want%20to%20grow%20my%20business%20online." target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">BizGrow <span>Digital</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+  <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mMenu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#process" onclick="closeMenu()">Process</a>
+  <a href="#pricing" onclick="closeMenu()">Pricing</a>
+  <a href="#contact" onclick="closeMenu()">Get Started →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">✦ Digital Marketing for Growing Businesses</div>
+      <h1>Your Business Deserves to<br/><em>Grow Online</em></h1>
+      <p class="hero-sub">We help businesses get more customers, more visibility, and more sales through smart, results-driven digital marketing — starting from just ₹2,999/month.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-blue">Get Free Audit 🎯</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-n">5+</div><div class="stat-l">Services Offered</div></div>
+        <div class="stat"><div class="stat-n">FREE</div><div class="stat-l">Business Audit</div></div>
+        <div class="stat"><div class="stat-n">₹2,999</div><div class="stat-l">Starting Price</div></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card-title">📦 Our Service Suite</div>
+      <div class="service-pills">
+        <span class="sp">Google Business Setup</span>
+        <span class="sp">Meta Ads</span>
+        <span class="sp">WhatsApp Marketing</span>
+        <span class="sp">Google Ads</span>
+        <span class="sp">Design & Creativity</span>
+        <span class="sp">Local SEO</span>
+      </div>
+      <div class="audit-pill">Free Digital Audit — No cost, no obligation</div>
+      <div class="hero-rating">
+        <span class="stars">★★★★★</span>
+        <span>100% client-first approach · Ahmedabad, Gujarat</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mt">
+    <span class="m-chip"><span class="dot"></span>Google Business Setup</span>
+    <span class="m-chip"><span class="dot"></span>Facebook Ads</span>
+    <span class="m-chip"><span class="dot"></span>Instagram Ads</span>
+    <span class="m-chip"><span class="dot"></span>WhatsApp Marketing</span>
+    <span class="m-chip"><span class="dot"></span>Google Ads PPC</span>
+    <span class="m-chip"><span class="dot"></span>Creative Design</span>
+    <span class="m-chip"><span class="dot"></span>Local SEO</span>
+    <span class="m-chip"><span class="dot"></span>Brand Growth</span>
+    <span class="m-chip"><span class="dot"></span>Google Business Setup</span>
+    <span class="m-chip"><span class="dot"></span>Facebook Ads</span>
+    <span class="m-chip"><span class="dot"></span>Instagram Ads</span>
+    <span class="m-chip"><span class="dot"></span>WhatsApp Marketing</span>
+    <span class="m-chip"><span class="dot"></span>Google Ads PPC</span>
+    <span class="m-chip"><span class="dot"></span>Creative Design</span>
+    <span class="m-chip"><span class="dot"></span>Local SEO</span>
+    <span class="m-chip"><span class="dot"></span>Brand Growth</span>
+  </div>
+</div>
+
+<!-- QUERY / CONTACT FORM (near top) -->
+<section class="query-section" id="query">
+  <div class="query-inner">
+    <div class="query-left reveal">
+      <h2>Have a Query?<br/>Message Us — We Reply Fast.</h2>
+      <p>Whether you have a question about our services, pricing, or just want to understand how digital marketing can grow your business — we're here to help. Fill the form or WhatsApp us directly.</p>
+      <div class="quick-wa">
+        <a href="https://wa.me/919274328190?text=Hi%20BizGrow%20Digital!%20I%20have%20a%20query." target="_blank" class="btn btn-wa">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us Directly
+        </a>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <h3>📩 Send Us a Message</h3>
+      <div class="form-row">
+        <div class="f-group">
+          <input type="text" id="q-name" placeholder="Your Full Name" required/>
+        </div>
+        <div class="f-group">
+          <input type="tel" id="q-phone" placeholder="Phone Number"/>
+        </div>
+        <div class="f-group f-full">
+          <input type="text" id="q-biz" placeholder="Your Business Name (optional)"/>
+        </div>
+        <div class="f-group f-full">
+          <textarea id="q-msg" placeholder="Type your question or message here..."></textarea>
+        </div>
+      </div>
+      <button class="form-submit" onclick="sendQuery()">Send Message via WhatsApp 🚀</button>
+      <p class="form-note">We'll reply on WhatsApp within a few hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="center reveal">
+      <span class="label">What We Do</span>
+      <h2 class="title">Services Built to Drive<br/>Real Business Results</h2>
+      <p class="subtitle">Everything your business needs to dominate the digital space — all under one roof.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc reveal">
+        <span class="svc-icon">📍</span>
+        <h3>Google Business Setup</h3>
+        <p>Get your business on Google Maps and local search results. We set up, verify, and fully optimize your Google Business Profile so customers can find and trust you instantly.</p>
+        <span class="svc-tag">Local SEO</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-icon">📱</span>
+        <h3>Meta Ads (Facebook & Instagram)</h3>
+        <p>Targeted ad campaigns on Facebook and Instagram that put your brand in front of exactly the right audience. More reach, more clicks, more enquiries.</p>
+        <span class="svc-tag">Paid Social</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-icon">💬</span>
+        <h3>WhatsApp Marketing</h3>
+        <p>Turn your customer contacts into a powerful sales channel. We set up broadcast campaigns, automated flows, and catalogue integrations that convert chats into revenue.</p>
+        <span class="svc-tag">Direct Outreach</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-icon">🎯</span>
+        <h3>Google Ads (PPC)</h3>
+        <p>Pay only when people click. We run high-intent Google Search and Display campaigns that bring in customers actively searching for your product or service.</p>
+        <span class="svc-tag">Search Advertising</span>
+      </div>
+      <div class="svc reveal">
+        <span class="svc-icon">🎨</span>
+        <h3>Design & Creativity</h3>
+        <p>Scroll-stopping creatives that elevate your brand. Social posts, story templates, ad banners, and brand graphics — designed to look professional and convert.</p>
+        <span class="svc-tag">Creative Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE AUDIT BANNER -->
+<section style="padding: 0 5% 88px;">
+  <div class="audit-banner reveal">
+    <div>
+      <div class="audit-tag">✦ FREE AUDIT AVAILABLE</div>
+      <h2>Not Sure Where to Start?<br/>Get a Free Digital Audit.</h2>
+      <p>We'll review your online presence — Google, social media, ads — and tell you exactly what opportunities you're missing. Zero cost. Zero pressure.</p>
+    </div>
+    <a href="https://wa.me/919274328190?text=Hi!%20I%20want%20to%20claim%20my%20Free%20Digital%20Audit%20from%20BizGrow%20Digital." target="_blank" class="btn btn-blue" style="background:#fff;color:var(--blue);flex-shrink:0;white-space:nowrap;">Claim Free Audit →</a>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about" class="why-section">
+  <div class="container">
+    <div class="reveal">
+      <span class="label">Why BizGrow Digital</span>
+      <h2 class="title">We Don't Just Run Campaigns.<br/>We Grow Businesses.</h2>
+      <p class="subtitle">Here's what makes us the right choice for your digital growth.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="why-num">01</div>
+          <div>
+            <h4>Result-First Mindset</h4>
+            <p>Every rupee you invest should return multiplied. We focus on actual ROI — not vanity numbers like followers or impressions.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">02</div>
+          <div>
+            <h4>Full Transparency</h4>
+            <p>You always know where your money is going and what it's generating. Clear reports, no hidden fees, no vague updates.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">03</div>
+          <div>
+            <h4>Always Reachable</h4>
+            <p>Direct WhatsApp access to your account manager. We respond fast because your business can't wait for office hours.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-num">04</div>
+          <div>
+            <h4>Budget-Friendly Plans</h4>
+            <p>Whether you're just starting out or ready to scale, we have packages that deliver real results without overcharging you.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="metrics-card reveal">
+          <h4>What You Get With BizGrow</h4>
+          <div class="metrics-grid">
+            <div class="metric"><div class="metric-n">5+</div><div class="metric-l">Core Services</div></div>
+            <div class="metric"><div class="metric-n">FREE</div><div class="metric-l">Business Audit</div></div>
+            <div class="metric"><div class="metric-n">24h</div><div class="metric-l">Response Time</div></div>
+            <div class="metric"><div class="metric-n">0%</div><div class="metric-l">Hidden Fees</div></div>
+          </div>
+          <div class="free-audit-note">🎁 Free audit available — no credit card needed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="about-avatar">B</div>
+        <h3>BizGrow Digital</h3>
+        <div class="about-role">Digital Marketing · Ahmedabad, Gujarat</div>
+        <p>BizGrow Digital was built with one belief — small and growing businesses deserve marketing that genuinely works, not just looks good on paper.<br/><br/>We saw too many business owners spending on digital marketing without seeing real returns. That frustrated us — so we built something different: an honest, focused agency that treats every client's business like it's our own.<br/><br/>No copy-paste strategies. Every client gets a plan built around their specific goals, audience, and budget — and we stay with you until you see results.</p>
+        <div class="skill-chips">
+          <span class="chip">Meta Ads</span>
+          <span class="chip">Google Ads</span>
+          <span class="chip">WhatsApp Business</span>
+          <span class="chip">Google Business</span>
+          <span class="chip">Creative Design</span>
+          <span class="chip">BBA Background</span>
+        </div>
+      </div>
+      <div class="about-right reveal">
+        <span class="label">Our Promise</span>
+        <h2 class="title">Honest Work.<br/>Real Growth.</h2>
+        <p class="subtitle">We're not here to impress you with jargon. We're here to understand your business and execute strategies that bring in results you can see and measure.</p>
+        <div class="highlights">
+          <div class="hl">We build your digital presence the right way from day one — no shortcuts</div>
+          <div class="hl">We run ads targeting the right audience, not just spending your budget randomly</div>
+          <div class="hl">We design creatives that actually capture attention and drive action</div>
+          <div class="hl">We share clear reports so you always know exactly what's happening</div>
+          <div class="hl">We grow with you — your success is genuinely our success</div>
+        </div>
+        <a href="#query" class="btn btn-blue" style="margin-top: 2rem;">Message Us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process-section">
+  <div class="container">
+    <div class="center reveal">
+      <span class="label">How It Works</span>
+      <h2 class="title">Simple. Transparent. Effective.</h2>
+      <p class="subtitle">Our proven 4-step process to get your business growing online — fast.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h4>Free Audit & Discovery</h4>
+        <p>We analyze your current online presence, understand your goals, and identify the biggest opportunities — completely free.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h4>Custom Strategy</h4>
+        <p>We build a tailored plan specifically for your business, your industry, your audience, and your budget.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h4>Launch & Execute</h4>
+        <p>We handle all setup, create your creatives, launch campaigns, and manage everything — you focus on your business.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <h4>Track & Optimize</h4>
+        <p>We monitor daily, share regular reports, and keep improving campaigns to maximize your return on investment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="container">
+    <div class="center reveal">
+      <span class="label">Pricing Plans</span>
+      <h2 class="title">Affordable for Every<br/>Stage of Your Business</h2>
+      <p class="subtitle">No hidden fees. No long lock-ins. Click any plan to chat on WhatsApp.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="plan-name">Starter</div>
+        <h3>Get Found Online</h3>
+        <div class="price-from">Plans starting at</div>
+        <div class="price-amount">₹2,999 <span>/ month</span></div>
+        <ul class="price-list">
+          <li>Google Business Profile Setup & Optimization</li>
+          <li>Basic WhatsApp Marketing Setup</li>
+          <li>5 Custom Social Media Design Posts</li>
+          <li>Monthly Performance Report</li>
+          <li>WhatsApp Chat Support</li>
+        </ul>
+        <a href="https://wa.me/919274328190?text=Hi!%20I%20am%20interested%20in%20the%20Starter%20Plan.%20Can%20we%20discuss?" target="_blank" class="price-btn-outline">Chat on WhatsApp →</a>
+      </div>
+      <div class="price-card pop reveal">
+        <div class="pop-badge">POPULAR</div>
+        <div class="plan-name">Growth</div>
+        <h3>Grow Your Business</h3>
+        <ul class="price-list" style="margin-top:1.4rem;">
+          <li>Meta Ads — Facebook & Instagram Management</li>
+          <li>Google Ads Campaign Setup & Management</li>
+          <li>WhatsApp Broadcast Campaigns</li>
+          <li>10 Custom Design Creatives / Month</li>
+          <li>Bi-weekly Reports & Review</li>
+          <li>Priority WhatsApp Support</li>
+        </ul>
+        <a href="https://wa.me/919274328190?text=Hi!%20I%20am%20interested%20in%20the%20Growth%20Plan.%20Can%20we%20discuss%20pricing?" target="_blank" class="price-btn-filled">Get a Custom Quote →</a>
+      </div>
+      <div class="price-card reveal">
+        <div class="plan-name">Scale</div>
+        <h3>Dominate Your Market</h3>
+        <div class="price-from">Custom pricing —</div>
+        <div class="price-amount" style="font-size:1.5rem;">Let's Talk</div>
+        <ul class="price-list">
+          <li>Full Digital Marketing Management</li>
+          <li>All Ad Platforms — Meta + Google</li>
+          <li>Advanced WhatsApp Automation</li>
+          <li>Unlimited Creatives & Design</li>
+          <li>Weekly Strategy Calls</li>
+          <li>Dedicated Account Manager</li>
+        </ul>
+        <a href="https://wa.me/919274328190?text=Hi!%20I%20need%20a%20custom%20Scale%20package%20from%20BizGrow%20Digital." target="_blank" class="price-btn-outline">Chat on WhatsApp →</a>
+      </div>
+    </div>
+    <p class="pricing-note reveal">💡 Not sure which plan fits you? <a href="https://wa.me/919274328190?text=Hi!%20I%20need%20help%20picking%20the%20right%20plan." target="_blank">WhatsApp us</a> — we'll guide you for free.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="center reveal">
+      <span class="label">Get In Touch</span>
+      <h2 class="title">Ready to Grow?<br/>Let's Start Today.</h2>
+      <p class="subtitle">Reach out via phone, email, or WhatsApp — we're always happy to talk.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="c-cards">
+        <div class="c-card reveal">
+          <div class="c-icon">📞</div>
+          <div><h4>Phone / WhatsApp</h4><a href="tel:+919274328190">+91 92743 28190</a></div>
+        </div>
+        <div class="c-card reveal">
+          <div class="c-icon">📧</div>
+          <div><h4>Email Address</h4><a href="mailto:info.bizgrowdigital@gmail.com">info.bizgrowdigital@gmail.com</a></div>
+        </div>
+        <div class="wa-card-green reveal">
+          <h3>💬 Fastest Way to Reach Us</h3>
+          <p>Skip the wait — WhatsApp us directly and we'll respond fast.</p>
+          <a href="https://wa.me/919274328190?text=Hi%20BizGrow%20Digital!%20I%20want%20to%20grow%20my%20business." target="_blank" class="btn btn-wa">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp Us Now
+          </a>
+        </div>
+      </div>
+      <!-- Repeat query form here too for easy access -->
+      <div class="form-card reveal" style="border: 1.5px solid var(--border); box-shadow: var(--shadow-md);">
+        <h3>📩 Quick Message</h3>
+        <div class="form-row">
+          <div class="f-group">
+            <input type="text" id="c-name" placeholder="Your Name" required/>
+          </div>
+          <div class="f-group">
+            <input type="tel" id="c-phone" placeholder="Phone Number"/>
+          </div>
+          <div class="f-group f-full">
+            <textarea id="c-msg" placeholder="Your message or question..."></textarea>
+          </div>
+        </div>
+        <button class="form-submit" onclick="sendContact()">Send via WhatsApp 🚀</button>
+        <p class="form-note">Sends directly to our WhatsApp for fastest response.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span class="f-logo">BizGrow Digital</span>
+    <p class="f-sub">Growing Businesses Online · Ahmedabad, Gujarat, India<br/>© 2025 BizGrow Digital. All rights reserved.</p>
+  </div>
+  <div class="f-right">
+    <p>📞 <a href="tel:+919274328190">+91 92743 28190</a></p>
+    <p>📧 <a href="mailto:info.bizgrowdigital@gmail.com">info.bizgrowdigital@gmail.com</a></p>
+    <p style="margin-top:.5rem;font-size:.72rem;color:#6b7280;">Made with ❤️ for businesses that want to grow</p>
+  </div>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+// Reveal on scroll
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.1 + 's';
+  obs.observe(el);
+});
+
+// Mobile menu
+function toggleMenu() {
+  const m = document.getElementById('mMenu');
+  const h = document.getElementById('ham');
+  m.classList.toggle('open');
+  h.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mMenu').classList.remove('open');
+  document.getElementById('ham').classList.remove('open');
+}
+
+// Send query form
+function sendQuery() {
+  const name = document.getElementById('q-name').value.trim();
+  if (!name) { alert('Please enter your name.'); return; }
+  const phone = document.getElementById('q-phone').value.trim();
+  const biz = document.getElementById('q-biz').value.trim();
+  const msg = document.getElementById('q-msg').value.trim();
+  let text = `Hi BizGrow Digital! 👋\n\nName: ${name}`;
+  if (phone) text += `\nPhone: ${phone}`;
+  if (biz) text += `\nBusiness: ${biz}`;
+  if (msg) text += `\n\nMessage: ${msg}`;
+  window.open(`https://wa.me/919274328190?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+// Send contact form
+function sendContact() {
+  const name = document.getElementById('c-name').value.trim();
+  if (!name) { alert('Please enter your name.'); return; }
+  const phone = document.getElementById('c-phone').value.trim();
+  const msg = document.getElementById('c-msg').value.trim();
+  let text = `Hi BizGrow Digital! 👋\n\nName: ${name}`;
+  if (phone) text += `\nPhone: ${phone}`;
+  if (msg) text += `\n\nMessage: ${msg}`;
+  window.open(`https://wa.me/919274328190?text=${encodeURIComponent(text)}`, '_blank');
+}
+</script>
+</body>
+</html>
